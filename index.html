@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web component</title>
+    <style>
+      #open-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="open-modal">Open modal</button>
+
+    <app-modal></app-modal>
+
+    <template id="app-modal-tpl">
+      <style>
+        :host {
+          font-family: Inter, Arial, sans-serif;
+        }
+
+        .modal {
+          position: fixed;
+          inset: 0;
+          z-index: 1000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          box-sizing: border-box;
+          background: rgba(17, 24, 39, 0.58);
+          backdrop-filter: blur(3px);
+        }
+
+        .inner {
+          position: relative;
+          width: min(440px, 100%);
+          border-radius: 16px;
+          background: #fff;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+          overflow: hidden;
+        }
+
+        .header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 18px 22px;
+          border-bottom: 1px solid #eef0f4;
+        }
+
+        .header h1 {
+          margin: 0;
+          font-size: 20px;
+          color: #111827;
+        }
+
+        .close-button {
+          width: 36px;
+          height: 36px;
+          border: 0;
+          border-radius: 50%;
+          background: transparent;
+          color: #6b7280;
+          font-size: 24px;
+          line-height: 1;
+          cursor: pointer;
+          transition:
+            background 0.2s,
+            color 0.2s;
+        }
+
+        .close-button:hover {
+          background: #f3f4f6;
+          color: #111827;
+        }
+
+        .content {
+          padding: 22px;
+          color: #4b5563;
+          line-height: 1.6;
+        }
+
+        .footer {
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+          padding: 16px 22px;
+          border-top: 1px solid #eef0f4;
+          background: #fafafa;
+        }
+
+        .footer button {
+          min-width: 88px;
+          border: 0;
+          border-radius: 8px;
+          padding: 10px 14px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .cancel-button {
+          background: #e5e7eb;
+          color: #374151;
+        }
+
+        .confirm-button {
+          background: #2563eb;
+          color: #fff;
+        }
+
+        .modal.fade-in {
+          animation: fade-in 260ms ease-out forwards;
+        }
+
+        .modal.fade-in .inner {
+          animation: scale-in 260ms ease-out forwards;
+        }
+
+        .modal.fade-out {
+          animation: fade-out 260ms ease-in forwards;
+        }
+
+        .modal.fade-out .inner {
+          animation: scale-out 260ms ease-in forwards;
+        }
+
+        @keyframes fade-in {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes fade-out {
+          from {
+            opacity: 1;
+          }
+          to {
+            opacity: 0;
+          }
+        }
+
+        @keyframes scale-in {
+          from {
+            opacity: 0;
+            transform: scale(0.5);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes scale-out {
+          from {
+            opacity: 1;
+            transform: scale(1);
+          }
+          to {
+            opacity: 0;
+            transform: scale(0.5);
+          }
+        }
+      </style>
+
+      <div class="modal">
+        <div class="inner">
+          <div class="header">
+            <h1>Thông báo</h1>
+            <button
+              class="close-button"
+              type="button"
+              data-close
+              aria-label="Đóng"
+            >
+              &times;
+            </button>
+          </div>
+          <div class="content">
+            Đây là một modal được tạo bằng Web Component.
+          </div>
+          <div class="footer">
+            <button class="cancel-button" type="button" data-close>Hủy</button>
+            <button class="confirm-button" type="button" data-close>
+              Xác nhận
+            </button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+  <script src="./main.js" type="module"></script>
+</html>
